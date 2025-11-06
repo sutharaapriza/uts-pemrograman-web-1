@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Suthara Apriza Wali - Home</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --light-color: #F5F5DC;
+            --dark-color: #333;
+            --accent-color: #A0522D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* HEADER YANG SAMA UNTUK SEMUA HALAMAN */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-bottom: 5px solid var(--secondary-color);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .highlight {
+            color: #FFD700;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* MARQUEE HORIZONTAL YANG SAMA */
+        .marquee-container {
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--primary-color));
+            padding: 15px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 25s linear infinite;
+        }
+        
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            color: white;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .marquee-item i {
+            margin: 0 10px;
+            font-size: 1.2rem;
+            color: #FFD700;
+        }
+        
+        .marquee-text {
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes marquee-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        .marquee-container:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        
+        /* TAMPILAN UTAMA YANG SERAGAM */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content {
+            flex: 3;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 20px 0 15px;
+        }
+        
+        .menu {
+            list-style: none;
+        }
+        
+        .menu li {
+            margin-bottom: 15px;
+        }
+        
+        .menu a {
+            display: block;
+            padding: 12px 15px;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .menu a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .menu a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .media-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .media-card {
+            flex: 1;
+            min-width: 280px;
+            background-color: #f8f8f8;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .media-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .media-card img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .media-card h4 {
+            margin: 15px 0 10px;
+            color: var(--primary-color);
+        }
+        
+        .media-card p {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        audio, video {
+            width: 100%;
+            border-radius: 8px;
+            margin-top: 10px;
+        }
+        
+        .welcome-section {
+            background: linear-gradient(to right, var(--light-color), #fff);
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border-left: 5px solid var(--primary-color);
+        }
+        
+        .welcome-section h3 {
+            color: var(--primary-color);
+            margin-top: 0;
+        }
+        
+        /* FOOTER YANG SAMA */
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 5px solid var(--secondary-color);
+        }
+        
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background-color: #f8f8f8;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary-color);
+        }
+        
+        .profile-info h3 {
+            margin-top: 0;
+            color: var(--primary-color);
+        }
+        
+        .profile-info p {
+            margin-bottom: 10px;
+        }
+        
+        /* STYLE UNTUK FORM (JIKA DIPERLUKAN) */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.2);
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            margin-right: 8px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar, .content {
+                width: 100%;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .marquee-item {
+                padding: 0 20px;
+            }
+            
+            .marquee-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER YANG SAMA -->
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-user-circle"></i> Website Suthara Apriza Wali</h1>
+            <p>Halo! Selamat Datang di Website Pribadi Saya</p>
+        </div>
+    </header>
+    
+    <!-- MARQUEE HORIZONTAL YANG SAMA -->
+    <div class="marquee-container">
+        <div class="marquee-track">
+            <!-- Item akan diulang untuk efek berkelanjutan -->
+            <div class="marquee-item">
+                <i class="fas fa-star"></i>
+                <span class="marquee-text">Hidup Berawal Dari Mimpi</span>
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-heart"></i>
+                <span class="marquee-text">Teruslah Bermimpi dan Berusaha</span>
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-rocket"></i>
+                <span class="marquee-text">Raih Mimpimu Setinggi Langit</span>
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-lightbulb"></i>
+                <span class="marquee-text">Mimpi Menjadi Kenyataan dengan Usaha</span>
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="marquee-text">Belajar Hari Ini untuk Sukses Esok Hari</span>
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <!-- Mengulang item yang sama untuk efek berkelanjutan -->
+            <div class="marquee-item">
+                <i class="fas fa-star"></i>
+                <span class="marquee-text">Hidup Berawal Dari Mimpi</span>
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-heart"></i>
+                <span class="marquee-text">Teruslah Bermimpi dan Berusaha</span>
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-rocket"></i>
+                <span class="marquee-text">Raih Mimpimu Setinggi Langit</span>
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-lightbulb"></i>
+                <span class="marquee-text">Mimpi Menjadi Kenyataan dengan Usaha</span>
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="marquee-text">Belajar Hari Ini untuk Sukses Esok Hari</span>
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="sidebar">
+                <h2><i class="fas fa-bars"></i> Menu Navigasi</h2>
+                <ul class="menu">
+                    <li><a href="index.html"><i class="fas fa-edit"></i> Formulir</a></li>
+                    <li><a href="home.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="bukutamu.html"><i class="fas fa-book"></i> Buku Tamu</a></li>
+                    <li><a href="#"><i class="fas fa-user"></i> Profil</a></li>
+                    <li><a href="#"><i class="fas fa-images"></i> Galeri</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Kontak</a></li>
+                </ul>
+                
+                <div style="margin-top: 30px; padding: 15px; background-color: #f8f9fa; border-radius: 5px;">
+                    <h3 style="font-size: 1rem; margin-bottom: 10px;">Info Terbaru</h3>
+                    <p style="font-size: 0.9rem;">Website ini sedang dalam pengembangan. Fitur baru akan segera hadir!</p>
+                </div>
+            </div>
+            
+            <div class="content">
+                <h2><i class="fas fa-home"></i> Halaman Home</h2>
+                
+                <div class="welcome-section">
+                    <h3>Selamat Datang di Website Saya!</h3>
+                    <p>Ini adalah halaman utama website pribadi saya. Di sini Anda dapat menemukan informasi tentang saya, melihat berbagai media, dan menjelajahi fitur-fitur yang tersedia.</p>
+                </div>
+                
+                <div class="profile-card">
+                    <img src="logo-unpam.png" alt="Foto Profil" class="profile-img">
+                    <div class="profile-info">
+                        <h3>Suthara Apriza Wali</h3>
+                        <p><i class="fas fa-graduation-cap"></i> Mahasiswa Teknik Informatika</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Indonesia</p>
+                        <p><i class="fas fa-heart"></i> Pengembang Web & Desainer</p>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-images"></i> Media Gallery</h3>
+                <p>Berikut adalah beberapa contoh media yang dapat ditampilkan di website:</p>
+                
+                <div class="media-container">
+                    <div class="media-card">
+                        <h4><i class="fas fa-image"></i> Gambar Contoh</h4>
+                        <p>Ini adalah contoh gambar yang ditampilkan di website.</p>
+                        <img src="WhatsApp Image 2025-10-06 at 12.11.14_69f249a3.jpg" alt="Gambar contoh">
+                    </div>
+                    
+                    <div class="media-card">
+                        <h4><i class="fas fa-music"></i> Audio Player</h4>
+                        <p>Dengarkan audio Indonesia Raya dengan player di bawah ini:</p>
+                        <audio controls>
+                            <source src="DJ TOR MONITOR KETUA - ORANG BARU LEBE GACOR SLOW VIRAL TIKTOK FULL SONG MAMAN FVNDY 2025 [7TdakEquwWk].mp3" type="audio/mpeg">
+                            Browser Anda tidak mendukung audio.
+                        </audio>
+                        <p class="note">Lagu DJ</p>
+                    </div>
+                    
+                    <div class="media-card">
+                        <h4><i class="fas fa-video"></i> Video Player</h4>
+                        <p>Tonton video contoh dengan player di bawah ini:</p>
+                        <video controls poster="https://via.placeholder.com/400x250/D2691E/FFFFFF?text=Video+Preview">
+                            <source src="sample_video.mp4" type="video/mp4">
+                            Browser Anda tidak mendukung video.
+                        </video>
+                        <p class="note">Video Contoh</p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 30px; padding: 20px; background-color: #f0f8ff; border-radius: 10px;">
+                    <h3 style="color: var(--primary-color); margin-top: 0;"><i class="fas fa-info-circle"></i> Tentang Website Ini</h3>
+                    <p>Website ini dibuat untuk memenuhi tugas mata kuliah Pemrograman Web. Di sini Anda dapat mengisi formulir biodata, mengisi buku tamu, dan menjelajahi berbagai fitur yang tersedia.</p>
+                    <p>Website ini masih dalam tahap pengembangan, jadi beberapa fitur mungkin belum sepenuhnya berfungsi.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FOOTER YANG SAMA -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Website Suthara Apriza Wali. Semua Hak Dilindungi.</p>
+            <p>Dibuat dengan <i class="fas fa-heart" style="color: #e74c3c;"></i> dan <i class="fas fa-coffee" style="color: #8B4513;"></i></p>
+        </div>
+    </footer>
+</body>
+</html>

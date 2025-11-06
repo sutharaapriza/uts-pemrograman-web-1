@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Suthara Apriza Wali - Formulir</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #8B4513;
+            --secondary-color: #D2691E;
+            --light-color: #F5F5DC;
+            --dark-color: #333;
+            --accent-color: #A0522D;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            color: white;
+            padding: 30px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-bottom: 5px solid var(--secondary-color);
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            margin: 30px 0;
+            gap: 20px;
+        }
+        
+        .sidebar {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .content {
+            flex: 3;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .login-form {
+            flex: 1;
+            min-width: 250px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--light-color);
+        }
+        
+        h3 {
+            color: var(--secondary-color);
+            margin: 20px 0 15px;
+        }
+        
+        .menu {
+            list-style: none;
+        }
+        
+        .menu li {
+            margin-bottom: 15px;
+        }
+        
+        .menu a {
+            display: block;
+            padding: 12px 15px;
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .menu a:hover {
+            background-color: var(--primary-color);
+            color: white;
+            transform: translateX(5px);
+        }
+        
+        .menu a.active {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        
+        .menu i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark-color);
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s ease;
+        }
+        
+        input:focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary-color);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(139, 69, 19, 0.2);
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+        
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            margin-right: 8px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        #preview {
+            margin-top: 15px;
+            text-align: center;
+        }
+        
+        #preview img {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .footer {
+            background-color: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+            border-top: 5px solid var(--secondary-color);
+        }
+        
+        /* Marquee Horizontal yang Lebih Menarik */
+        .marquee-container {
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color), var(--primary-color));
+            padding: 15px 0;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 25s linear infinite;
+        }
+        
+        .marquee-item {
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            color: white;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+        
+        .marquee-item i {
+            margin: 0 10px;
+            font-size: 1.2rem;
+            color: #FFD700;
+        }
+        
+        .marquee-text {
+            font-size: 1.1rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        @keyframes marquee-scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* Efek hover untuk pause sementara */
+        .marquee-container:hover .marquee-track {
+            animation-play-state: paused;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .login-form .btn {
+            width: 100%;
+            margin-top: 10px;
+        }
+        
+        .login-form a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .login-form a:hover {
+            text-decoration: underline;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .sidebar, .content, .login-form {
+                width: 100%;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .marquee-item {
+                padding: 0 20px;
+            }
+            
+            .marquee-text {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1><i class="fas fa-user-circle"></i> Website Suthara Apriza Wali</h1>
+            <p>Halo! Selamat Datang di Website Pribadi Saya</p>
+        </div>
+    </header>
+    
+    <!-- Marquee Horizontal yang Lebih Menarik -->
+    <div class="marquee-container">
+        <div class="marquee-track">
+            <!-- Item akan diulang untuk efek berkelanjutan -->
+            <div class="marquee-item">
+                <i class="fas fa-star"></i>
+                <span class="marquee-text">Hidup Berawal Dari Mimpi</span>
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-heart"></i>
+                <span class="marquee-text">Teruslah Bermimpi dan Berusaha</span>
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-rocket"></i>
+                <span class="marquee-text">Raih Mimpimu Setinggi Langit</span>
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-lightbulb"></i>
+                <span class="marquee-text">Mimpi Menjadi Kenyataan dengan Usaha</span>
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="marquee-text">Belajar Hari Ini untuk Sukses Esok Hari</span>
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <!-- Mengulang item yang sama untuk efek berkelanjutan -->
+            <div class="marquee-item">
+                <i class="fas fa-star"></i>
+                <span class="marquee-text">Hidup Berawal Dari Mimpi</span>
+                <i class="fas fa-star"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-heart"></i>
+                <span class="marquee-text">Teruslah Bermimpi dan Berusaha</span>
+                <i class="fas fa-heart"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-rocket"></i>
+                <span class="marquee-text">Raih Mimpimu Setinggi Langit</span>
+                <i class="fas fa-rocket"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-lightbulb"></i>
+                <span class="marquee-text">Mimpi Menjadi Kenyataan dengan Usaha</span>
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <div class="marquee-item">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="marquee-text">Belajar Hari Ini untuk Sukses Esok Hari</span>
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="main-content">
+            <div class="sidebar">
+                <h2><i class="fas fa-bars"></i> Menu Navigasi</h2>
+                <ul class="menu">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Formulir</a></li>
+                    <li><a href="home.html"><i class="fas fa-sign-in-alt"></i> Home</a></li>
+                    <li><a href="#"><i class="fas fa-book"></i> Isi Buku Tamu</a></li>
+                    <li><a href="#"><i class="fas fa-user"></i> Profil</a></li>
+                    <li><a href="#"><i class="fas fa-images"></i> Galeri</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> Kontak</a></li>
+                </ul>
+            </div>
+            
+            <div class="content">
+                <h2><i class="fas fa-user-edit"></i> Formulir Biodata</h2>
+                <p>Silakan lengkapi data diri Anda dengan benar pada form di bawah ini.</p>
+                
+                <form id="uploadForm">
+                    <div class="form-section">
+                        <h3><i class="fas fa-id-card"></i> Data Pribadi</h3>
+                        
+                        <div class="form-group">
+                            <label for="nama">Nama Lengkap</label>
+                            <input type="text" id="nama" name="nama" placeholder="Masukkan nama lengkap Anda">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="telepon">Nomor Telepon</label>
+                            <input type="text" id="telepon" name="telepon" placeholder="081234567890">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" placeholder="emailanda@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="ttl">Tempat, Tanggal Lahir</label>
+                            <input type="text" id="ttl" name="ttl" placeholder="Contoh: Jakarta, 20 Mei 2001">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Jenis Kelamin</label>
+                            <div class="radio-group">
+                                <div class="radio-option">
+                                    <input type="radio" id="laki" name="jk" value="laki">
+                                    <label for="laki">Laki-laki</label>
+                                </div>
+                                <div class="radio-option">
+                                    <input type="radio" id="perempuan" name="jk" value="perempuan">
+                                    <label for="perempuan">Perempuan</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="alamat">Alamat</label>
+                            <textarea id="alamat" name="alamat" rows="3" placeholder="Masukkan alamat lengkap Anda"></textarea>
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3><i class="fas fa-user-tag"></i> Data Lainnya</h3>
+                        
+                        <div class="form-group">
+                            <label for="agama">Agama</label>
+                            <select id="agama" name="agama">
+                                <option value="">-- Pilih Agama --</option>
+                                <option value="islam">Islam</option>
+                                <option value="kristen">Kristen</option>
+                                <option value="katolik">Katolik</option>
+                                <option value="hindu">Hindu</option>
+                                <option value="budha">Budha</option>
+                                <option value="konghucu">Konghucu</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Hobi</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="membaca" name="hobi" value="membaca">
+                                    <label for="membaca">Membaca</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="olahraga" name="hobi" value="olahraga">
+                                    <label for="olahraga">Olahraga</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="traveling" name="hobi" value="traveling">
+                                    <label for="traveling">Traveling</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="musik" name="hobi" value="musik">
+                                    <label for="musik">Musik</label>
+                                </div>
+                                <div class="checkbox-option">
+                                    <input type="checkbox" id="game" name="hobi" value="game">
+                                    <label for="game">Game</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cita">Cita-cita</label>
+                            <input type="text" id="cita" name="cita" placeholder="Masukkan cita-cita Anda">
+                        </div>
+                    </div>
+                    
+                    <div class="form-section">
+                        <h3><i class="fas fa-camera"></i> Unggah Foto</h3>
+                        
+                        <div class="form-group">
+                            <label for="fotoInput">Upload Foto</label>
+                            <input type="file" name="foto" id="fotoInput" accept="image/*">
+                        </div>
+                        
+                        <div id="preview" aria-live="polite"></div>
+                    </div>
+                    
+                    <div class="btn-group">
+                        <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Kirim Biodata</button>
+                        <button type="button" id="uploadBtn" class="btn"><i class="fas fa-upload"></i> Upload Sekarang</button>
+                        <button type="reset" id="resetBtn" class="btn btn-secondary"><i class="fas fa-times"></i> Batal</button>
+                    </div>
+                </form>
+            </div>
+            
+            <div class="login-form">
+                <h2><i class="fas fa-sign-in-alt"></i> Form Login</h2>
+                
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Masukkan Username Anda">
+                </div>
+                
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Masukkan Password Anda">
+                </div>
+                
+                <button type="submit" class="btn"><i class="fas fa-lock-open"></i> Login</button>
+                
+                <p style="margin-top: 15px; text-align: center;">
+                    Belum Punya Akun? <a href="daftar.html">Daftar Disini</a>
+                </p>
+                
+                <div style="margin-top: 20px; padding: 15px; background-color: #f8f9fa; border-radius: 5px;">
+                    <h3 style="font-size: 1rem; margin-bottom: 10px;">Info Penting</h3>
+                    <p style="font-size: 0.9rem;">Pastikan data yang Anda isi sudah benar sebelum mengirimkan formulir.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 Website Suthara Apriza Wali. Semua Hak Dilindungi.</p>
+            <p>Dibuat dengan <i class="fas fa-heart" style="color: #e74c3c;"></i> dan <i class="fas fa-coffee" style="color: #8B4513;"></i></p>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            const form = document.getElementById('uploadForm');
+            const fileInput = document.getElementById('fotoInput');
+            const preview = document.getElementById('preview');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const resetBtn = document.getElementById('resetBtn');
+
+            // Preview gambar
+            fileInput && fileInput.addEventListener('change', function () {
+                while (preview.firstChild) preview.removeChild(preview.firstChild);
+
+                const file = this.files && this.files[0];
+                if (!file) return;
+                if (!file.type.startsWith('image')) {
+                    alert('Silakan pilih file gambar!');
+                    return;
+                }
+
+                const img = document.createElement('img');
+                img.style.maxWidth = '100%';
+                img.style.height = 'auto';
+                img.alt = 'Preview foto yang diunggah';
+
+                const reader = new FileReader();
+                reader.onload = function (e) { 
+                    img.src = e.target.result; 
+                    preview.appendChild(img);
+                    
+                    // Tambahkan pesan sukses
+                    const successMsg = document.createElement('p');
+                    successMsg.textContent = 'Preview foto Anda:';
+                    successMsg.style.marginBottom = '10px';
+                    successMsg.style.fontWeight = 'bold';
+                    preview.prepend(successMsg);
+                };
+                reader.readAsDataURL(file);
+            });
+
+            // Upload button handler
+            uploadBtn && uploadBtn.addEventListener('click', function() {
+                if (!fileInput.files.length) {
+                    alert('Silakan pilih foto terlebih dahulu!');
+                    return;
+                }
+                
+                // Simulasi upload
+                alert('Foto berhasil diupload!');
+            });
+
+            // Form submit handler
+            form && form.addEventListener('submit', function (e) {
+                e.preventDefault();
+                
+                // Validasi sederhana
+                const nama = document.getElementById('nama').value;
+                const email = document.getElementById('email').value;
+                
+                if (!nama || !email) {
+                    alert('Harap isi nama lengkap dan email!');
+                    return;
+                }
+                
+                // Simulasi pengiriman data
+                alert('Data biodata berhasil dikirim!');
+                
+                // Reset form setelah 1 detik
+                setTimeout(function () {
+                    form.reset();
+                    while (preview.firstChild) preview.removeChild(preview.firstChild);
+                }, 1000);
+            });
+
+            // Reset button handler
+            resetBtn && resetBtn.addEventListener('click', function () {
+                if (confirm('Apakah Anda yakin ingin membatalkan dan menghapus semua data?')) {
+                    form.reset();
+                    while (preview.firstChild) preview.removeChild(preview.firstChild);
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
